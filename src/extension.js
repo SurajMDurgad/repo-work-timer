@@ -28,7 +28,8 @@ function activate(context) {
   const expand = value => value.startsWith('~/') ? path.join(os.homedir(), value.slice(2)) : value;
   const homes = () => ({
     codex: expand(config().get('codexHome') || process.env.CODEX_HOME || path.join(os.homedir(), '.codex')),
-    claude: expand(config().get('claudeHome') || process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'))
+    claude: expand(config().get('claudeHome') || process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude')),
+    antigravity: expand(config().get('antigravityHome') || process.env.ANTIGRAVITY_HOME || path.join(os.homedir(), '.gemini', 'antigravity'))
   });
   function selected() { return repos.find(r => r.id === selectedId) || repos[0]; }
   function currentSources() {
@@ -54,7 +55,7 @@ function activate(context) {
     const sources = [...(currentSources().get(repo.id) || [])];
     const paused = store.paused(repo) || !enabled;
     const running = !paused && sources.length > 0;
-    const label = paused ? 'Paused' : sources.length ? `Running: ${sources.join(', ')}` : 'Waiting for Claude, Codex, or terminal work';
+    const label = paused ? 'Paused' : sources.length ? `Running: ${sources.join(', ')}` : 'Waiting for Antigravity, Claude, Codex, or terminal work';
     const total = store.total(repo, month);
     const limit = limitState(total, store.limitHours(repo));
     status.backgroundColor = limit?.severity ? new vscode.ThemeColor(`statusBarItem.${limit.severity}Background`) : undefined;
@@ -117,7 +118,7 @@ function activate(context) {
   }
   async function history(repo = selected()) {
     if (!repo) return chooseRepo();
-    const lines = [`# ${repo.name} — monthly runtime`, '', '| Month | Runtime |', '|---|---:|', ...store.months(repo).map(month => `| ${month} | ${formatDuration(store.total(repo, month))} |`), '', 'Counts Claude Code, Codex, and terminal commands. Simultaneous activity counts once. A persistent dev server counts until stopped or paused.', '', `Logs: ${store.directory(repo)}`];
+    const lines = [`# ${repo.name} — monthly runtime`, '', '| Month | Runtime |', '|---|---:|', ...store.months(repo).map(month => `| ${month} | ${formatDuration(store.total(repo, month))} |`), '', 'Counts Antigravity, Claude Code, Codex, and terminal commands. Simultaneous activity counts once. A persistent dev server counts until stopped or paused.', '', `Logs: ${store.directory(repo)}`];
     await vscode.window.showTextDocument(await vscode.workspace.openTextDocument({ language: 'markdown', content: lines.join('\n') }));
   }
   async function setLimit(repo) {
@@ -139,7 +140,7 @@ function activate(context) {
   async function importHistory(repo = selected()) {
     if (!repo) return chooseRepo();
     if (importing) return;
-    const month = await vscode.window.showInputBox({ title: 'Import agent history', prompt: 'Month to reconstruct from local Claude Code and Codex logs (YYYY-MM).', value: monthKey(Date.now()), validateInput: value => { try { monthBounds(value); } catch (e) { return e.message; } } });
+    const month = await vscode.window.showInputBox({ title: 'Import agent history', prompt: 'Month to reconstruct from local Antigravity, Claude Code, and Codex logs (YYYY-MM).', value: monthKey(Date.now()), validateInput: value => { try { monthBounds(value); } catch (e) { return e.message; } } });
     if (!month) return;
     importing = true;
     try {
@@ -198,7 +199,7 @@ function activate(context) {
       const repo = cwd?.scheme === 'file' && repoForPath(cwd.fsPath, repos);
       const value = event.execution.commandLine.value.trim();
       // Open interactive agent sessions are measured by agent turns, not shell lifetime.
-      if (repo && value && !/^(?:\S*[/\\])?(?:claude|codex)(?:\.exe)?(?:\s|$)/i.test(value)) {
+      if (repo && value && !/^(?:\S*[/\\])?(?:claude|codex|agy|antigravity)(?:\.exe)?(?:\s|$)/i.test(value)) {
         terminals.set(event.execution, { terminal: event.terminal, repoId: repo.id }); reconcile();
       }
     }),

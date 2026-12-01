@@ -64,7 +64,12 @@ test('VS Code wiring: right-side timer, background runtime, terminal events, and
   assert.equal(store.total(repo, month), 10000);
   live = false; pick = 'Resume timer'; await commands.get('repoWorkTimer.menu')();
   heartbeat(); await settle();
-  const execution = { cwd: { scheme: 'file', fsPath: repo.root }, commandLine: { value: 'npm test' } }, terminal = {};
+  const terminal = {};
+  const agyExec = { cwd: { scheme: 'file', fsPath: repo.root }, commandLine: { value: 'agy' } };
+  listeners.onDidStartTerminalShellExecution({ execution: agyExec, terminal, shellIntegration: {} });
+  now += 500; listeners.onDidEndTerminalShellExecution({ execution: agyExec });
+  assert.equal(store.total(repo, month), 10000);
+  const execution = { cwd: { scheme: 'file', fsPath: repo.root }, commandLine: { value: 'npm test' } };
   listeners.onDidStartTerminalShellExecution({ execution, terminal, shellIntegration: {} });
   now += 500; listeners.onDidEndTerminalShellExecution({ execution });
   assert.equal(store.total(repo, month), 10500);

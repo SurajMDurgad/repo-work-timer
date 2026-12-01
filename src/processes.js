@@ -8,6 +8,7 @@ function agentName(name) {
   const base = name.toLowerCase().replace(/\.exe$/, '');
   if (base === 'codex') return 'Codex';
   if (['claude', 'claude-code'].includes(base)) return 'Claude';
+  if (['agy', 'antigravity'].includes(base) || /^language_server_(?:macos|linux|windows)_/.test(base)) return 'Antigravity';
   return undefined;
 }
 function parsePs(text) {
@@ -19,7 +20,7 @@ function parsePs(text) {
 function terminalCandidates(processes) {
   const map = new Map(processes.map(p => [p.pid, p]));
   return processes.filter(p => {
-    if (['??', '?', '-'].includes(p.tty) || SHELLS.has(p.name) || agentName(p.name) || p.name.startsWith('codex-')) return false;
+    if (['??', '?', '-'].includes(p.tty) || SHELLS.has(p.name) || agentName(p.name) || p.name.startsWith('codex-') || p.name.startsWith('agy-')) return false;
     const seen = new Set();
     let parent = map.get(p.ppid);
     while (parent && !seen.has(parent.pid)) {

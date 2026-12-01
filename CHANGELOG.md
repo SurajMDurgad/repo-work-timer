@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Add live runtime tracking and historical import for Google Antigravity (`agy`, Antigravity IDE, and language server sessions) from `~/.gemini/antigravity` transcripts and workspace summaries.
+- Add `repoWorkTimer.antigravityHome` setting and `ANTIGRAVITY_HOME` environment variable support.
+- Exclude interactive `agy` / `antigravity` shells from terminal lifetime counting so only active agent turns count.
+
 ## 0.1.3
 
 - Automatically migrate the original macOS timer's saved history without deleting original logs or double-counting overlaps.

@@ -2,14 +2,14 @@
   "name": "repo-work-timer",
   "displayName": "Repo Work Timer",
   "icon": "media/icon.png",
-  "description": "Monthly repository runtime for Claude Code, Codex, and terminal commands. Local logs, no focus tracking.",
-  "version": "0.1.3",
+  "description": "Monthly repository runtime for Antigravity, Claude Code, Codex, and terminal commands. Local logs, no focus tracking.",
+  "version": "0.1.4",
   "publisher": "SurajMDurgad",
   "author": "Suraj M Durgad",
   "license": "MIT",
   "engines": { "vscode": "^1.96.0" },
   "categories": ["Other"],
-  "keywords": ["time tracking", "claude", "codex", "terminal", "productivity"],
+  "keywords": ["time tracking", "antigravity", "claude", "codex", "terminal", "productivity"],
   "repository": { "type": "git", "url": "https://github.com/SurajMDurgad/repo-work-timer.git" },
   "homepage": "https://github.com/SurajMDurgad/repo-work-timer#readme",
   "bugs": { "url": "https://github.com/SurajMDurgad/repo-work-timer/issues" },
@@ -43,6 +43,7 @@
         "repoWorkTimer.staleAgentMinutes": { "type": "number", "default": 30, "minimum": 5, "maximum": 1440, "description": "Stop counting an unfinished agent session after this many minutes without a log update. Running terminal commands are independent of this crash safeguard." },
         "repoWorkTimer.codexHome": { "type": "string", "default": "", "scope": "machine", "description": "Codex data directory. Empty uses CODEX_HOME or ~/.codex." },
         "repoWorkTimer.claudeHome": { "type": "string", "default": "", "scope": "machine", "description": "Claude Code data directory. Empty uses CLAUDE_CONFIG_DIR or ~/.claude." },
+        "repoWorkTimer.antigravityHome": { "type": "string", "default": "", "scope": "machine", "description": "Antigravity data directory. Empty uses ANTIGRAVITY_HOME or ~/.gemini/antigravity." },
         "repoWorkTimer.externalTerminals": { "type": "boolean", "default": true, "description": "Also detect commands in external local terminals on macOS and Linux. Idle shells do not count." }
       }
     }

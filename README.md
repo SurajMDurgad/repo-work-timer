@@ -1,6 +1,6 @@
 # Repo Work Timer
 
-A VS Code status-bar timer for time spent running **Claude Code, Codex, and terminal commands** in a Git repository.
+A VS Code status-bar timer for time spent running **Antigravity, Claude Code, Codex, and terminal commands** in a Git repository.
 
 ```text
 ◷ my-project · 2026-09 · 12h 35m
@@ -12,7 +12,7 @@ The timer sits on the right side of the status bar. It counts background runtime
 
 | Activity | Counted? |
 |---|---|
-| Claude Code or Codex working on a turn | Yes |
+| Antigravity, Claude Code, or Codex working on a turn | Yes |
 | A terminal command, build, test, or dev server running in the repo | Yes |
 | Several agents or terminals running simultaneously | Once |
 | An idle shell or agent waiting at its prompt | No |
@@ -25,7 +25,7 @@ The timer sits on the right side of the status bar. It counts background runtime
 
 1. Install a packaged VSIX with **Extensions → Install from VSIX…**.
 2. Open a trusted Git repository. Subfolder and multi-root workspaces are supported; folders from the same Git root share a total.
-3. Start Claude Code, Codex, or a terminal command. The timer updates every ten seconds.
+3. Start Antigravity, Claude Code, Codex, or a terminal command. The timer updates every ten seconds.
 4. Click the timer to pause/resume, inspect monthly totals, import earlier history, export CSV, or open the logs.
 
 Each repository has its own total. In a workspace with several repositories, the status bar follows the active editor; **Choose repository** also lets you select one explicitly. Other open repositories continue to be tracked. Different worktree roots currently have separate totals.
@@ -60,14 +60,14 @@ The design follows [VS Code's warning/error status item guidance](https://code.v
 
 ## Import earlier work
 
-Run **Repo Work Timer: Import Agent History**, enter a month such as `2026-09`, and review the proposed additional time before importing. Imports reconstruct agent turn boundaries from the available local Claude Code and Codex transcripts. They are labeled as historical records, and repeated imports or overlaps with live tracking do not increase the same interval twice.
+Run **Repo Work Timer: Import Agent History**, enter a month such as `2026-09`, and review the proposed additional time before importing. Imports reconstruct agent turn boundaries from the available local Antigravity, Claude Code, and Codex transcripts. They are labeled as historical records, and repeated imports or overlaps with live tracking do not increase the same interval twice.
 
 Missing or deleted transcripts cannot be recovered. Incomplete turns count only through their last recorded event. Historical terminal durations are not guessed from command timestamps: shell history usually does not preserve reliable start/end times or working directories.
 
 ## Compatibility and limitations
 
 - Requires VS Code **1.96+** and Git available on the extension host.
-- Agent detection reads `~/.codex/sessions` and `~/.claude/projects` by default and checks that a corresponding agent process exists. Custom homes and `CODEX_HOME` / `CLAUDE_CONFIG_DIR` are supported.
+- Agent detection reads `~/.gemini/antigravity/brain`, `~/.codex/sessions`, and `~/.claude/projects` by default and checks that a corresponding agent process exists. Custom homes and `ANTIGRAVITY_HOME` / `CODEX_HOME` / `CLAUDE_CONFIG_DIR` are supported.
 - VS Code terminals use [shell integration](https://code.visualstudio.com/docs/terminal/shell-integration). Enable shell integration if integrated terminal commands are not detected.
 - macOS and Linux additionally discover existing/external terminal commands by their process working directory. Windows uses integrated terminal events; external Windows terminal processes are not tracked.
 - Remote SSH, WSL, and container workspaces track activity on the **remote extension host**, using that host's logs and processes. They do not combine local desktop assistant sessions with remote sessions.
@@ -83,6 +83,7 @@ Missing or deleted transcripts cannot be recovered. Incomplete turns count only 
 | `repoWorkTimer.staleAgentMinutes` | `30` | Crash safeguard for silent unfinished agent sessions |
 | `repoWorkTimer.codexHome` | Auto | Custom Codex data directory |
 | `repoWorkTimer.claudeHome` | Auto | Custom Claude Code data directory |
+| `repoWorkTimer.antigravityHome` | Auto | Custom Antigravity data directory |
 | `repoWorkTimer.externalTerminals` | `true` | Detect external terminal commands on macOS/Linux |
 
 ## Data and privacy
